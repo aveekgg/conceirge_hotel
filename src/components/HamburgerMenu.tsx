@@ -99,55 +99,73 @@ export const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
             onClick={handleCartClick}
           >
             <div className="menu-item-icon">
-              🛒
+              �️
               {cartCount > 0 && (
                 <span className="item-count">{cartCount}</span>
               )}
             </div>
             <div className="menu-item-content">
-              <div className="menu-item-title">Shopping Cart</div>
+              <div className="menu-item-title">My Bookings</div>
               <div className="menu-item-subtitle">
-                {cartCount > 0 ? `${cartCount} item${cartCount > 1 ? 's' : ''}` : 'Empty'}
+                {cartCount > 0 ? `${cartCount} reservation${cartCount > 1 ? 's' : ''}` : 'No bookings'}
               </div>
             </div>
           </button>
 
-          {/* Address Item */}
+          {/* Guest Profile Item */}
           <button
             className={`menu-item ${showAddressAnimation ? 'highlight' : ''}`}
             onClick={handleAddressClick}
           >
-            <div className="menu-item-icon">📍</div>
+            <div className="menu-item-icon">�</div>
             <div className="menu-item-content">
-              <div className="menu-item-title">Address</div>
-              <div className="menu-item-subtitle">Manage delivery address</div>
+              <div className="menu-item-title">Guest Profile</div>
+              <div className="menu-item-subtitle">Preferences & details</div>
             </div>
           </button>
 
-          {/* Wishlist Item */}
+          {/* Favorites Item */}
           <button className="menu-item" onClick={handleWishlistClick}>
-            <div className="menu-item-icon">❤️</div>
+            <div className="menu-item-icon">⭐</div>
             <div className="menu-item-content">
-              <div className="menu-item-title">Wishlist</div>
-              <div className="menu-item-subtitle">Saved items</div>
+              <div className="menu-item-title">Favorites</div>
+              <div className="menu-item-subtitle">Saved experiences</div>
             </div>
           </button>
 
-          {/* Orders */}
+          {/* Reservation History */}
           <button className="menu-item">
-            <div className="menu-item-icon">📦</div>
+            <div className="menu-item-icon">�</div>
             <div className="menu-item-content">
-              <div className="menu-item-title">Orders</div>
-              <div className="menu-item-subtitle">Order history</div>
+              <div className="menu-item-title">Reservation History</div>
+              <div className="menu-item-subtitle">Past stays & bookings</div>
             </div>
           </button>
 
-          {/* Account */}
+          {/* InnerCircle Rewards */}
           <button className="menu-item">
-            <div className="menu-item-icon">👤</div>
+            <div className="menu-item-icon">💎</div>
             <div className="menu-item-content">
-              <div className="menu-item-title">Account</div>
-              <div className="menu-item-subtitle">Profile & settings</div>
+              <div className="menu-item-title">Taj InnerCircle</div>
+              <div className="menu-item-subtitle">Rewards & benefits</div>
+            </div>
+          </button>
+
+          {/* Special Requests */}
+          <button className="menu-item">
+            <div className="menu-item-icon">🎁</div>
+            <div className="menu-item-content">
+              <div className="menu-item-title">Special Requests</div>
+              <div className="menu-item-subtitle">Celebrations & occasions</div>
+            </div>
+          </button>
+
+          {/* Concierge Services */}
+          <button className="menu-item">
+            <div className="menu-item-icon">🔔</div>
+            <div className="menu-item-content">
+              <div className="menu-item-title">Concierge Services</div>
+              <div className="menu-item-subtitle">24/7 assistance</div>
             </div>
           </button>
         </div>

@@ -29,12 +29,13 @@ const ChatInterface: React.FC = () => {
     {
       id: '1',
       type: 'bot',
-      content: "👋 Hi! I'm your ShoeStore assistant. Ask me anything about our shoes, or tap the mic to speak!",
+      content: "🏨 Welcome to Taj Hotels. I'm your personal concierge, here to ensure your stay is nothing short of extraordinary. Whether you need dining reservations, spa treatments, or exclusive experiences, I'm at your service. How may I assist you today?",
       timestamp: new Date(),
       quickReplies: [
-        "Show running shoes",
-        "What's on sale?",
-        "Show all brands"
+        "Book a room",
+        "Dining reservations",
+        "Spa treatments",
+        "Concierge services"
       ]
     }
   ]);
@@ -42,6 +43,7 @@ const ChatInterface: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isVoiceEnabled, setIsVoiceEnabled] = useState(true); // Voice agent toggle
   const [showCartPage, setShowCartPage] = useState(false);
   const [showAddressPage, setShowAddressPage] = useState(false);
   const [showWishlistPage, setShowWishlistPage] = useState(false);
@@ -91,14 +93,14 @@ const ChatInterface: React.FC = () => {
         imageUrl: response.imageUrl,
         form: response.form,
         cart: response.cart,
-        showText: !response.shouldSpeak // Hide text initially if voice will play
+        showText: !response.shouldSpeak || !isVoiceEnabled // Hide text initially if voice will play and voice is enabled
       };
 
       setMessages(prev => [...prev, botMessage]);
       setIsProcessing(false);
 
-      // Speak the response with callback to track speaking state
-      if (response.shouldSpeak && response.text && ttsService) {
+      // Speak the response with callback to track speaking state (only if voice is enabled)
+      if (response.shouldSpeak && response.text && ttsService && isVoiceEnabled) {
         setIsSpeaking(true);
         ttsService.speak(response.text, () => {
           setIsSpeaking(false);
@@ -232,17 +234,36 @@ const ChatInterface: React.FC = () => {
     }
   };
 
+  const handleVoiceToggle = () => {
+    const newVoiceState = !isVoiceEnabled;
+    setIsVoiceEnabled(newVoiceState);
+    
+    // Stop speaking if voice is being disabled
+    if (!newVoiceState && ttsService?.isSpeaking()) {
+      ttsService.stop();
+      setIsSpeaking(false);
+    }
+  };
+
   return (
     <div className="chat-interface">
       <div className="chat-header">
         <div className="header-content">
-          <div className="store-icon">👟</div>
+          <div className="store-icon">🏨</div>
           <div className="header-text">
-            <h1>ShoeStore Assistant</h1>
+            <h1>Taj Hotels Concierge</h1>
             <p className="status">
               {isProcessing ? 'Typing...' : 'Online'}
             </p>
           </div>
+          <button 
+            className={`voice-toggle-btn ${isVoiceEnabled ? 'voice-on' : 'voice-off'}`}
+            onClick={handleVoiceToggle}
+            title={isVoiceEnabled ? 'Voice Agent: ON (Click to turn off)' : 'Voice Agent: OFF (Click to turn on)'}
+            aria-label={isVoiceEnabled ? 'Disable voice agent' : 'Enable voice agent'}
+          >
+            {isVoiceEnabled ? '🔊' : '🔇'}
+          </button>
           <HamburgerMenu
             cart={cartService.getCart()}
             onCartClick={() => setShowCartPage(true)}
@@ -298,7 +319,7 @@ const ChatInterface: React.FC = () => {
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyPress={handleKeyPress}
-            placeholder="Ask about shoes..."
+            placeholder="Ask about rooms, dining, spa, or experiences..."
             disabled={isProcessing}
             className="chat-input"
           />

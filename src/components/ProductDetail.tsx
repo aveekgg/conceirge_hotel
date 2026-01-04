@@ -17,13 +17,61 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onClose, onAskQu
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : 0;
 
+  // Determine category-specific labels
+  const getCategoryLabels = () => {
+    switch (product.category) {
+      case 'accommodation':
+        return {
+          sizeLabel: 'Room Type',
+          colorLabel: 'View / Package',
+          askButton: '💬 Ask about this room',
+          compareButton: '🔍 Find similar rooms',
+          addButton: '📅 Reserve Now'
+        };
+      case 'dining':
+        return {
+          sizeLabel: 'Party Size',
+          colorLabel: 'Dining Experience',
+          askButton: '💬 Ask about this restaurant',
+          compareButton: '🔍 Find similar dining',
+          addButton: '📅 Book Table'
+        };
+      case 'spa':
+        return {
+          sizeLabel: 'Duration',
+          colorLabel: 'Treatment Type',
+          askButton: '💬 Ask about this treatment',
+          compareButton: '🔍 Find similar treatments',
+          addButton: '📅 Book Treatment'
+        };
+      case 'experiences':
+        return {
+          sizeLabel: 'Duration',
+          colorLabel: 'Experience Type',
+          askButton: '💬 Ask about this experience',
+          compareButton: '🔍 Find similar experiences',
+          addButton: '📅 Book Experience'
+        };
+      default:
+        return {
+          sizeLabel: 'Options',
+          colorLabel: 'Package Type',
+          askButton: '💬 Ask about this service',
+          compareButton: '🔍 Find similar services',
+          addButton: '📅 Book Service'
+        };
+    }
+  };
+
+  const labels = getCategoryLabels();
+
   const handleAskAboutProduct = () => {
-    onAskQuestion(`Tell me more about the ${product.name}`);
+    onAskQuestion(`Tell me more about ${product.name}`);
     onClose();
   };
 
   const handleCompare = () => {
-    onAskQuestion(`Show me similar shoes to ${product.name}`);
+    onAskQuestion(`Show me similar ${product.category} services to ${product.name}`);
     onClose();
   };
 
@@ -68,12 +116,12 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onClose, onAskQu
               </div>
 
               <div className="detail-price-section">
-                <div className="detail-price">${product.price}</div>
+                <div className="detail-price">₹{product.price.toLocaleString('en-IN')}</div>
                 {product.originalPrice && (
-                  <div className="detail-original-price">${product.originalPrice}</div>
+                  <div className="detail-original-price">₹{product.originalPrice.toLocaleString('en-IN')}</div>
                 )}
                 {discount > 0 && (
-                  <div className="detail-savings">You save ${product.originalPrice! - product.price}</div>
+                  <div className="detail-savings">You save ₹{(product.originalPrice! - product.price).toLocaleString('en-IN')}</div>
                 )}
               </div>
             </div>
@@ -81,12 +129,12 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onClose, onAskQu
 
           <div className="product-detail-body">
             <div className="detail-section">
-              <h3>Description</h3>
+              <h3>Overview</h3>
               <p className="detail-description">{product.description}</p>
             </div>
 
             <div className="detail-section">
-              <h3>Key Features</h3>
+              <h3>Amenities & Features</h3>
               <ul className="detail-features-list">
                 {product.features.map((feature, index) => (
                   <li key={index}>
@@ -100,7 +148,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onClose, onAskQu
             </div>
 
             <div className="detail-section">
-              <h3>Select Size</h3>
+              <h3>{labels.sizeLabel}</h3>
               <div className="size-selector">
                 {product.sizes.map((size) => (
                   <button
@@ -115,7 +163,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onClose, onAskQu
             </div>
 
             <div className="detail-section">
-              <h3>Available Colors</h3>
+              <h3>{labels.colorLabel}</h3>
               <div className="color-selector">
                 {product.colors.map((color) => (
                   <button
@@ -124,25 +172,21 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onClose, onAskQu
                     onClick={() => setSelectedColor(color)}
                     title={color}
                   >
-                    <span 
-                      className="color-swatch"
-                      style={{ backgroundColor: color.toLowerCase() }}
-                    ></span>
-                    <span className="color-name">{color}</span>
+                    <span className="color-name-only">{color}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="detail-section">
-              <h3>Product Details</h3>
+              <h3>Service Details</h3>
               <div className="detail-specs">
                 <div className="spec-item">
                   <span className="spec-label">Category:</span>
-                  <span className="spec-value">{product.category}</span>
+                  <span className="spec-value">{product.category.charAt(0).toUpperCase() + product.category.slice(1)}</span>
                 </div>
                 <div className="spec-item">
-                  <span className="spec-label">Brand:</span>
+                  <span className="spec-label">Property:</span>
                   <span className="spec-value">{product.brand}</span>
                 </div>
                 <div className="spec-item">
@@ -160,20 +204,20 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onClose, onAskQu
               className="action-button secondary"
               onClick={handleAskAboutProduct}
             >
-              💬 Ask about this shoe
+              {labels.askButton}
             </button>
             <button 
               className="action-button secondary"
               onClick={handleCompare}
             >
-              🔍 Find similar shoes
+              {labels.compareButton}
             </button>
             <button 
               className="action-button primary"
               disabled={!product.inStock}
               onClick={handleAddToCart}
             >
-              {product.inStock ? '🛒 Add to Cart' : '🔔 Notify Me'}
+              {product.inStock ? labels.addButton : '🔔 Notify When Available'}
             </button>
           </div>
         </div>

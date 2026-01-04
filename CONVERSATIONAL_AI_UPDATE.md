@@ -1,85 +1,167 @@
-# 🎯 Conversational AI Updates - Brief & Natural Responses
+# Always Show Options - Enhanced Conversational AI# 🎯 Conversational AI Updates - Brief & Natural Responses
 
-## Overview
+
+
+## Overview## Overview
+
+Updated the AI concierge to **always show relevant service options** from the product portfolio when asking questions. This makes every interaction more helpful and actionable by displaying the carousel of available services.
 
 The AI sales assistant has been updated to provide **short, natural, conversational responses** instead of long explanations. The AI now acts like a real energetic sales person - brief, punchy, and engaging!
 
+## Key Changes
+
 ## What Changed
 
-### Before ❌
-```
-User: "Show me running shoes"
+### 1. **New Guideline #8**
 
-AI: "I'd be happy to help you find the perfect running shoes! 
-We have several excellent options in our running category. 
-The Gel-Kayano 29 by Asics is specifically designed for 
-long-distance running with excellent stability and GEL 
-cushioning technology, priced at $160. We also have the 
-UltraBoost 22 by Adidas which features energy-return 
-Boost technology and is available for $180. Additionally, 
-the Fresh Foam 1080 v12 by New Balance offers plush 
-comfort for daily training at $150. All of these shoes 
-come in multiple sizes and colors. Would you like to 
-know more details about any of these options?"
+> "ALWAYS show relevant service options using SERVICES: [...] when asking questions to give guests visual choices"### Before ❌
+
 ```
+
+### 2. **Updated Questioning Examples**User: "Show me running shoes"
+
+
+
+**DO (with options):**AI: "I'd be happy to help you find the perfect running shoes! 
+
+- ✅ "Which city? Here are our properties: SERVICES: [Accommodation]"We have several excellent options in our running category. 
+
+- ✅ "What brings you to Taj? Explore: SERVICES: [Accommodation, Dining, Spa]"The Gel-Kayano 29 by Asics is specifically designed for 
+
+- ✅ "Interested in dining? SERVICES: [Dining]"long-distance running with excellent stability and GEL 
+
+- ✅ "Looking for relaxation? SERVICES: [Spa, Wellness]"cushioning technology, priced at $160. We also have the 
+
+UltraBoost 22 by Adidas which features energy-return 
+
+**DON'T (without options):**Boost technology and is available for $180. Additionally, 
+
+- ❌ "What would you like to do?" (no visual context)the Fresh Foam 1080 v12 by New Balance offers plush 
+
+- ❌ "What interests you?" (missing carousel)comfort for daily training at $150. All of these shoes 
+
+come in multiple sizes and colors. Would you like to 
+
+**Exception:** Personal questions don't need options:know more details about any of these options?"
+
+- "What date?" "How many guests?" "Any dietary restrictions?"```
+
 *Too long! Takes 30+ seconds to speak!*
 
+## Benefits
+
 ### After ✅
+
+### Before```
+
+```User: "Show me running shoes"
+
+AI: "What are you interested in?"
+
+User: "Umm... what do you have?"AI: "I've got three awesome running shoes for you! 
+
+```Which distance are you training for?"
+
+
+
+### After[Shows product cards]
+
+``````
+
+AI: "What interests you? SERVICES: [Dining, Spa, Experiences]"*Perfect! 5-7 seconds, natural, asks a clarifying question!*
+
+→ Carousel shows 6 service cards with photos & prices
+
+User: [Clicks or responds]## New Conversation Guidelines
+
 ```
-User: "Show me running shoes"
-
-AI: "I've got three awesome running shoes for you! 
-Which distance are you training for?"
-
-[Shows product cards]
-```
-*Perfect! 5-7 seconds, natural, asks a clarifying question!*
-
-## New Conversation Guidelines
 
 The AI now follows these **strict rules**:
 
-### 1. **Keep it SHORT** 🎯
-- ✅ 1-2 sentences MAX
-- ✅ Under 10 seconds of speech
-- ✅ No long explanations
-- ✅ Get to the point fast
+## Conversation Examples
 
-### 2. **One Question at a Time** ❓
-- ✅ Ask ONE clarifying question
-- ❌ Don't bombard with multiple questions
-- ✅ Wait for user's answer
+### 1. **Keep it SHORT** 🎯
+
+### New Guest- ✅ 1-2 sentences MAX
+
+```- ✅ Under 10 seconds of speech
+
+AI: "Which city? Here are our properties: SERVICES: [Accommodation]"- ✅ No long explanations
+
+→ Shows 5 Taj hotels- ✅ Get to the point fast
+
+
+
+User: "Mumbai"### 2. **One Question at a Time** ❓
+
+AI: "Great! What interests you? SERVICES: [Accommodation, Dining, Spa]"- ✅ Ask ONE clarifying question
+
+→ Shows Mumbai services- ❌ Don't bombard with multiple questions
+
+```- ✅ Wait for user's answer
+
 - ✅ Natural conversation flow
 
-### 3. **Natural & Conversational** 💬
-- ✅ Use contractions (don't, you'll, it's, can't)
-- ✅ Sound human, not robotic
-- ✅ Occasional fillers ("mmhm", "well", "uh")
+### Specific Interest
+
+```### 3. **Natural & Conversational** 💬
+
+User: "I want spa treatments"- ✅ Use contractions (don't, you'll, it's, can't)
+
+AI: "Perfect! Which city? SERVICES: [Spa]"- ✅ Sound human, not robotic
+
+→ Shows all 5 spa facilities- ✅ Occasional fillers ("mmhm", "well", "uh")
+
 - ✅ Upbeat and friendly tone
 
-### 4. **Limit Lists** 📋
-- ✅ Max 3 items in any list
-- ❌ Don't list 10 features
-- ✅ Highlight top 2-3 points
-- ✅ Use product cards for visual info
+User: "Mumbai"
 
-### 5. **Ask, Don't Guess** 🤔
-- ✅ "What's your budget?"
-- ✅ "Running or casual?"
-- ❌ Don't assume needs
+AI: "Jiva Spa is stunning! SERVICES: [Spa]"### 4. **Limit Lists** 📋
+
+→ Shows Mumbai spa treatments- ✅ Max 3 items in any list
+
+```- ❌ Don't list 10 features
+
+- ✅ Highlight top 2-3 points
+
+### Cuisine Query- ✅ Use product cards for visual info
+
+```
+
+User: "What restaurants?"### 5. **Ask, Don't Guess** 🤔
+
+AI: "We have exceptional dining! SERVICES: [Dining]"- ✅ "What's your budget?"
+
+→ Shows 10 restaurants across all properties- ✅ "Running or casual?"
+
+```- ❌ Don't assume needs
+
 - ✅ Qualify the lead naturally
 
-### 6. **Energetic & Persuasive** ⚡
-- ✅ Confident and upbeat
-- ✅ Consultative approach
-- ✅ "You'll love these!"
-- ✅ Creates excitement
+## User Experience Benefits
 
-## Example Conversations
+### 6. **Energetic & Persuasive** ⚡
+
+1. **Visual Discovery** - See actual options with photos & prices- ✅ Confident and upbeat
+
+2. **Reduced Confusion** - No guessing what's available- ✅ Consultative approach
+
+3. **Faster Decisions** - Click, explore, book- ✅ "You'll love these!"
+
+4. **Proactive Recommendations** - Options shown before asking- ✅ Creates excitement
+
+
+
+## Files Modified## Example Conversations
+
+- `/src/services/geminiService.ts` - Updated system prompt
 
 ### Example 1: Product Inquiry
 
-**User:** "I need running shoes"
+## Build Status
+
+✅ Build: 704ms | ✅ No errors**User:** "I need running shoes"
+
 
 **Before (Bad):**
 ```

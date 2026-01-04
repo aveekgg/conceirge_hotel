@@ -7,14 +7,14 @@ export interface ResponseTemplate {
 }
 
 export class ResponseTemplates {
-  // Form templates for different scenarios
-  static appointmentBooking(): FormData {
+  // Form templates for luxury hotel services
+  static roomReservation(): FormData {
     return {
-      title: 'Book an Appointment',
-      description: 'Schedule a time to visit our store or speak with a specialist.',
+      title: 'Reserve Your Suite',
+      description: 'Experience unparalleled luxury at Taj Hotels. Let us create your perfect stay.',
       fields: [
         {
-          id: 'name',
+          id: 'guest_name',
           type: 'text',
           label: 'Full Name',
           required: true,
@@ -32,17 +32,138 @@ export class ResponseTemplates {
           type: 'phone',
           label: 'Phone Number',
           required: true,
-          placeholder: '(555) 123-4567'
+          placeholder: '+91 98765 43210'
         },
         {
-          id: 'preferred_date',
+          id: 'check_in_date',
           type: 'date',
-          label: 'Preferred Date',
+          label: 'Check-in Date',
           required: true,
-          minDate: new Date().toISOString().split('T')[0] // Today or later
+          minDate: new Date().toISOString().split('T')[0]
         },
         {
-          id: 'preferred_time',
+          id: 'check_out_date',
+          type: 'date',
+          label: 'Check-out Date',
+          required: true,
+          minDate: new Date().toISOString().split('T')[0]
+        },
+        {
+          id: 'suite_type',
+          type: 'select',
+          label: 'Suite Preference',
+          required: true,
+          options: [
+            'Deluxe Room - City View',
+            'Executive Suite - Premium Amenities',
+            'Presidential Suite - Ultimate Luxury',
+            'Heritage Room - Colonial Charm',
+            'Pool Villa - Private Paradise'
+          ]
+        },
+        {
+          id: 'special_requests',
+          type: 'textarea',
+          label: 'Special Requests',
+          required: false,
+          placeholder: 'Any special arrangements, celebrations, or preferences?'
+        }
+      ],
+      submitLabel: 'Reserve Suite'
+    };
+  }
+
+  static diningReservation(): FormData {
+    return {
+      title: 'Dining Reservation',
+      description: 'Indulge in culinary excellence at our award-winning restaurants.',
+      fields: [
+        {
+          id: 'guest_name',
+          type: 'text',
+          label: 'Full Name',
+          required: true,
+          placeholder: 'Enter your full name'
+        },
+        {
+          id: 'party_size',
+          type: 'select',
+          label: 'Party Size',
+          required: true,
+          options: ['1', '2', '3', '4', '5', '6', '7', '8', '9+']
+        },
+        {
+          id: 'reservation_date',
+          type: 'date',
+          label: 'Reservation Date',
+          required: true,
+          minDate: new Date().toISOString().split('T')[0]
+        },
+        {
+          id: 'reservation_time',
+          type: 'select',
+          label: 'Preferred Time',
+          required: true,
+          options: [
+            '7:00 PM - 8:00 PM',
+            '8:00 PM - 9:00 PM',
+            '9:00 PM - 10:00 PM',
+            '10:00 PM - 11:00 PM'
+          ]
+        },
+        {
+          id: 'restaurant',
+          type: 'select',
+          label: 'Restaurant',
+          required: true,
+          options: [
+            'Masque - Fine Dining',
+            'Bombay Canteen - Modern Indian',
+            'The Table - All-Day Dining',
+            'Southern Spice - Regional Cuisine',
+            'The Bar - Cocktails & Light Bites'
+          ]
+        },
+        {
+          id: 'dietary_requirements',
+          type: 'textarea',
+          label: 'Dietary Requirements',
+          required: false,
+          placeholder: 'Any allergies, preferences, or special dietary needs?'
+        },
+        {
+          id: 'special_occasion',
+          type: 'text',
+          label: 'Special Occasion',
+          required: false,
+          placeholder: 'Birthday, anniversary, or other celebration?'
+        }
+      ],
+      submitLabel: 'Reserve Table'
+    };
+  }
+
+  static spaBooking(): FormData {
+    return {
+      title: 'Spa & Wellness Experience',
+      description: 'Rejuvenate your senses with our world-class spa treatments.',
+      fields: [
+        {
+          id: 'guest_name',
+          type: 'text',
+          label: 'Full Name',
+          required: true,
+          placeholder: 'Enter your full name'
+        },
+        {
+          id: 'treatment_date',
+          type: 'date',
+          label: 'Treatment Date',
+          required: true,
+          minDate: new Date().toISOString().split('T')[0]
+        },
+        {
+          id: 'treatment_time',
           type: 'select',
           label: 'Preferred Time',
           required: true,
@@ -50,31 +171,113 @@ export class ResponseTemplates {
             '9:00 AM - 10:00 AM',
             '10:00 AM - 11:00 AM',
             '11:00 AM - 12:00 PM',
-            '1:00 PM - 2:00 PM',
             '2:00 PM - 3:00 PM',
             '3:00 PM - 4:00 PM',
-            '4:00 PM - 5:00 PM'
+            '4:00 PM - 5:00 PM',
+            '5:00 PM - 6:00 PM'
           ]
         },
         {
-          id: 'visit_reason',
-          type: 'textarea',
-          label: 'Reason for Visit',
+          id: 'treatment_type',
+          type: 'select',
+          label: 'Treatment Type',
+          required: true,
+          options: [
+            'Signature Ayurvedic Massage (90 min)',
+            'Couples Spa Ritual (120 min)',
+            'Anti-Aging Facial (60 min)',
+            'Stress Relief Therapy (75 min)',
+            'Wellness Package (180 min)'
+          ]
+        },
+        {
+          id: 'therapist_preference',
+          type: 'select',
+          label: 'Therapist Preference',
           required: false,
-          placeholder: 'What would you like to discuss or see?'
+          options: ['Male', 'Female', 'No Preference']
+        },
+        {
+          id: 'additional_requests',
+          type: 'textarea',
+          label: 'Additional Requests',
+          required: false,
+          placeholder: 'Any specific areas of focus or special requirements?'
         }
       ],
-      submitLabel: 'Book Appointment'
+      submitLabel: 'Book Treatment'
     };
   }
 
-  static contactInfo(): FormData {
+  static conciergeRequest(): FormData {
     return {
-      title: 'Contact Information',
-      description: 'Please provide your contact details so we can follow up.',
+      title: 'Concierge Request',
+      description: 'Our expert concierge team is here to fulfill your every need.',
       fields: [
         {
-          id: 'name',
+          id: 'guest_name',
+          type: 'text',
+          label: 'Full Name',
+          required: true,
+          placeholder: 'Enter your full name'
+        },
+        {
+          id: 'request_type',
+          type: 'select',
+          label: 'Service Type',
+          required: true,
+          options: [
+            'Airport Transfer',
+            'City Tour & Transportation',
+            'Event Tickets & Reservations',
+            'Personal Shopping Assistance',
+            'Special Occasion Arrangements',
+            'Business Meeting Setup',
+            'Medical Appointments',
+            'Pet Care Services',
+            'Other'
+          ]
+        },
+        {
+          id: 'request_date',
+          type: 'date',
+          label: 'Service Date',
+          required: true,
+          minDate: new Date().toISOString().split('T')[0]
+        },
+        {
+          id: 'party_size',
+          type: 'select',
+          label: 'Number of Guests',
+          required: false,
+          options: ['1', '2', '3', '4', '5', '6', '7', '8', '9+']
+        },
+        {
+          id: 'budget_range',
+          type: 'select',
+          label: 'Budget Range',
+          required: false,
+          options: ['Under ₹5,000', '₹5,000-₹15,000', '₹15,000-₹50,000', '₹50,000+']
+        },
+        {
+          id: 'specific_details',
+          type: 'textarea',
+          label: 'Specific Details',
+          required: true,
+          placeholder: 'Please provide details about your request...'
+        }
+      ],
+      submitLabel: 'Submit Request'
+    };
+  }
+
+  static guestProfile(): FormData {
+    return {
+      title: 'Guest Profile & Preferences',
+      description: 'Help us personalize your Taj experience with your preferences.',
+      fields: [
+        {
+          id: 'full_name',
           type: 'text',
           label: 'Full Name',
           required: true,
@@ -91,207 +294,158 @@ export class ResponseTemplates {
           id: 'phone',
           type: 'phone',
           label: 'Phone Number',
-          required: false,
-          placeholder: '(555) 123-4567'
-        },
-        {
-          id: 'preferred_contact',
-          type: 'select',
-          label: 'Preferred Contact Method',
           required: true,
-          options: ['Email', 'Phone', 'Text Message']
-        }
-      ],
-      submitLabel: 'Save Contact Info'
-    };
-  }
-
-  static productInquiry(productName?: string): FormData {
-    return {
-      title: 'Product Inquiry',
-      description: `Tell us more about what you're looking for${productName ? ` regarding ${productName}` : ''}.`,
-      fields: [
-        {
-          id: 'budget',
-          type: 'select',
-          label: 'Budget Range',
-          required: false,
-          options: ['Under $50', '$50-$100', '$100-$150', '$150-$200', '$200+']
+          placeholder: '+91 98765 43210'
         },
         {
-          id: 'size',
-          type: 'select',
-          label: 'Size Needed',
-          required: false,
-          options: ['6', '7', '8', '9', '10', '11', '12', '13', '14']
-        },
-        {
-          id: 'color_preference',
+          id: 'inner_circle_number',
           type: 'text',
-          label: 'Color Preference',
+          label: 'Taj InnerCircle Number (Optional)',
           required: false,
-          placeholder: 'Any specific colors you prefer?'
+          placeholder: 'Your loyalty program number'
         },
         {
-          id: 'specific_needs',
+          id: 'room_preferences',
+          type: 'select',
+          label: 'Room Preferences',
+          required: false,
+          options: [
+            'City View',
+            'Garden View',
+            'Pool View',
+            'High Floor',
+            'Quiet Room',
+            'Connecting Rooms'
+          ]
+        },
+        {
+          id: 'dietary_restrictions',
           type: 'textarea',
-          label: 'Specific Needs or Questions',
+          label: 'Dietary Restrictions & Preferences',
           required: false,
-          placeholder: 'Any specific requirements or questions about this product?'
-        }
-      ],
-      submitLabel: 'Submit Inquiry'
-    };
-  }
-
-  static deliveryInfo(): FormData {
-    return {
-      title: 'Delivery Information',
-      description: 'Where should we deliver your order?',
-      fields: [
-        {
-          id: 'address_line1',
-          type: 'text',
-          label: 'Street Address',
-          required: true,
-          placeholder: '123 Main Street'
+          placeholder: 'Any allergies, preferences, or special dietary needs?'
         },
         {
-          id: 'address_line2',
-          type: 'text',
-          label: 'Apartment/Suite (Optional)',
-          required: false,
-          placeholder: 'Apt 4B'
-        },
-        {
-          id: 'city',
-          type: 'text',
-          label: 'City',
-          required: true,
-          placeholder: 'New York'
-        },
-        {
-          id: 'state',
-          type: 'text',
-          label: 'State/Province',
-          required: true,
-          placeholder: 'NY'
-        },
-        {
-          id: 'zip_code',
-          type: 'text',
-          label: 'ZIP/Postal Code',
-          required: true,
-          placeholder: '10001'
-        },
-        {
-          id: 'delivery_instructions',
+          id: 'special_interests',
           type: 'textarea',
-          label: 'Delivery Instructions',
+          label: 'Special Interests & Hobbies',
           required: false,
-          placeholder: 'Any special delivery instructions?'
+          placeholder: 'Art, culture, sports, wellness, or other interests?'
         }
       ],
-      submitLabel: 'Save Delivery Address'
+      submitLabel: 'Save Profile'
     };
   }
 
-  // Response text templates
+  // Response text templates for luxury concierge
   static getTextTemplates() {
     return {
-      greeting: "👋 Hi! I'm your ShoeStore assistant. I can help you find the perfect shoes, answer questions about our products, and even collect information when needed. What can I help you with today?",
+      greeting: "🏨 Welcome to Taj Hotels. I'm your personal concierge, here to ensure your stay is nothing short of extraordinary. Whether you need dining reservations, spa treatments, or exclusive experiences, I'm at your service. How may I assist you today?",
 
-      formIntroduction: "I'd be happy to help you with that! To provide the best assistance, I'll need some information from you. Please fill out this quick form:",
+      formIntroduction: "I'd be delighted to arrange that for you. To provide the most personalized service, I'll need some details from you. Please fill out this information:",
 
-      cartSummary: (itemCount: number, total: number) =>
-        `🛒 Your cart has ${itemCount} item${itemCount !== 1 ? 's' : ''} totaling $${total.toFixed(2)}. Would you like to checkout or make any changes?`,
+      reservationConfirmation: (service: string, date: string) =>
+        `✅ Your ${service} has been confirmed for ${date}. You'll receive a detailed confirmation via email and SMS. We're excited to serve you!`,
 
-      appointmentConfirmation: "✅ Your appointment has been scheduled! You'll receive a confirmation email shortly with all the details.",
+      conciergeRequestReceived: "✅ Your concierge request has been received. Our team will personally attend to your needs and follow up within the next hour. Is there anything else we can arrange for you?",
 
-      contactSaved: "✅ Your contact information has been saved! We'll be in touch soon.",
+      profileSaved: "✅ Your guest profile has been saved. We'll use this information to personalize every aspect of your stay. Thank you for choosing Taj Hotels.",
 
-      inquiryReceived: "✅ Thanks for your inquiry! Our team will review your requirements and get back to you within 24 hours.",
+      diningRecommendation: (cuisine: string, restaurant: string) =>
+        `🍽️ For ${cuisine} cuisine, I highly recommend ${restaurant}. Our chef has crafted an exquisite menu featuring the finest ingredients. Would you like me to make a reservation?`,
 
-      deliverySaved: "✅ Your delivery address has been saved! We'll use this for your order.",
+      spaRecommendation: (treatment: string) =>
+        `🧘‍♀️ Our ${treatment} is renowned for its therapeutic benefits and luxurious experience. Our certified therapists use only premium products. Shall I book this for you?`,
 
-      productAddedToCart: (productName: string) =>
-        `✅ ${productName} has been added to your cart! Would you like to continue shopping or view your cart?`,
+      experienceSuggestion: (interest: string) =>
+        `✨ Based on your interest in ${interest}, I suggest our exclusive private tour of the city's cultural heritage. This VIP experience includes a personal guide and premium transportation. Would you like to arrange this?`,
 
-      formCancelled: "No problem! If you'd like to fill out the form later or need help with anything else, just let me know.",
+      memberWelcome: (name: string, tier: string) =>
+        `🌟 Welcome back, ${name}! As a valued ${tier} member of Taj InnerCircle, you're entitled to complimentary upgrades and priority service. How may I enhance your stay today?`,
 
-      outOfStock: (productName: string) =>
-        `😔 I'm sorry, ${productName} is currently out of stock. Would you like to see similar alternatives or be notified when it becomes available?`,
+      weatherBasedSuggestion: (weather: string) =>
+        `🌤️ Given ${weather} weather, I recommend our indoor experiences like our award-winning spa or our private art gallery tour. Would you like me to arrange either of these?`,
 
-      sizeRecommendation: (activity: string, recommendedSize?: string) =>
-        `For ${activity}, I recommend ${recommendedSize || 'trying on different sizes'}. Would you like me to show you our sizing guide?`,
+      celebrationArrangement: (occasion: string) =>
+        `🎉 Congratulations on your ${occasion}! I'd be honored to arrange a special celebration. Our team can create a personalized experience with champagne, flowers, and special touches. Shall we discuss the details?`,
 
-      priceComparison: (productName: string, originalPrice: number, salePrice: number) =>
-        `🎉 Great news! ${productName} is on sale for $${salePrice.toFixed(2)} (was $${originalPrice.toFixed(2)}). That's a savings of $${(originalPrice - salePrice).toFixed(2)}!`,
+      transportationArranged: (type: string, time: string) =>
+        `🚗 Your ${type} has been arranged for ${time}. Our chauffeur will meet you in the lobby. For your comfort, we've selected our premium vehicle with all amenities. Safe travels!`,
 
-      brandExpertise: (brand: string) =>
-        `I'm an expert on ${brand} shoes! They specialize in ${this.getBrandDescription(brand)}. What specific ${brand} style are you interested in?`,
+      roomUpgrade: (currentRoom: string, upgradeRoom: string) =>
+        `� As a gesture of our appreciation, we've upgraded you from ${currentRoom} to ${upgradeRoom} at no additional cost. Your new accommodations feature enhanced views and premium amenities. We hope this enhances your stay!`,
 
-      activityRecommendation: (activity: string) =>
-        `For ${activity}, I recommend these types of shoes: ${this.getActivityRecommendations(activity)}. Would you like me to show you specific options?`
+      localExpertise: (attraction: string) =>
+        `🏛️ As your concierge, I can arrange exclusive access to ${attraction}. This includes skip-the-line entry and a private guide who knows the hidden stories. Would you like to arrange this VIP experience?`,
+
+      wellnessSuggestion: (timeOfDay: string) =>
+        `🧘‍♂️ ${timeOfDay} is perfect for our signature wellness experience. Our Ayurvedic treatments use ancient techniques with modern luxury. Shall I book a session for you?`,
+
+      businessSupport: (meetingType: string) =>
+        `💼 For your ${meetingType}, I've arranged our executive boardroom with high-speed connectivity and premium catering. Our business center manager will assist with any technical requirements. Is there anything else needed?`,
+
+      familyArrangement: (activity: string) =>
+        `👨‍👩‍👧‍👦 For families, I recommend our ${activity} experience. We've arranged special accommodations and activities suitable for all ages. Your children will particularly enjoy the personalized touches we've added.`
     };
   }
 
-  private static getBrandDescription(brand: string): string {
-    const descriptions: {[key: string]: string} = {
-      'Nike': 'high-performance athletic footwear with innovative cushioning and support',
-      'Adidas': 'stylish and comfortable shoes with German engineering and sport heritage',
-      'New Balance': 'premium running shoes known for their comfort and unique fit',
-      'Reebok': 'classic athletic wear with a focus on fitness and lifestyle',
-      'Converse': 'iconic casual sneakers that have been a staple since 1917'
-    };
-    return descriptions[brand] || 'quality footwear with their unique style and expertise';
-  }
-
-  private static getActivityRecommendations(activity: string): string {
-    const recommendations: {[key: string]: string} = {
-      'running': 'lightweight running shoes with good cushioning and breathability',
-      'basketball': 'high-top shoes with ankle support and traction for quick movements',
-      'casual': 'comfortable everyday sneakers that look great with any outfit',
-      'training': 'versatile cross-training shoes for gym workouts and general exercise',
-      'trail': 'rugged hiking shoes with good grip and weather protection'
-    };
-    return recommendations[activity.toLowerCase()] || 'versatile shoes suitable for various activities';
-  }
-
-  // Quick reply templates
+  // Quick reply templates for concierge services
   static getQuickReplies() {
     return {
       initial: [
-        "Show running shoes",
-        "What's on sale?",
-        "Show all brands",
-        "Help me find shoes"
+        "Book a room",
+        "Dining reservations",
+        "Spa treatments",
+        "Concierge services"
       ],
 
-      afterProductView: [
-        "Add to cart",
-        "Show similar shoes",
-        "Check sizing",
-        "Ask a question"
+      diningOptions: [
+        "Fine dining",
+        "Casual dining",
+        "Room service",
+        "Special dietary needs"
       ],
 
-      cartActions: [
-        "View cart",
-        "Continue shopping",
-        "Checkout",
-        "Clear cart"
+      spaOptions: [
+        "Signature treatments",
+        "Couples packages",
+        "Wellness programs",
+        "Therapist preferences"
       ],
 
-      formOptions: [
-        "Fill out form",
-        "Skip for now",
-        "Ask a different question"
+      conciergeServices: [
+        "Airport transfer",
+        "City tours",
+        "Event tickets",
+        "Personal shopping"
       ],
 
-      appointmentFollowup: [
-        "Book another appointment",
-        "Contact us",
-        "Browse products"
+      afterBooking: [
+        "Add special requests",
+        "View my bookings",
+        "Modify reservation",
+        "Explore more services"
+      ],
+
+      memberBenefits: [
+        "Redeem points",
+        "Exclusive offers",
+        "Priority booking",
+        "Personal preferences"
+      ],
+
+      transportation: [
+        "Airport pickup",
+        "City sightseeing",
+        "Private chauffeur",
+        "Special occasions"
+      ],
+
+      experiences: [
+        "Cultural tours",
+        "Adventure activities",
+        "Culinary experiences",
+        "Wellness retreats"
       ]
     };
   }

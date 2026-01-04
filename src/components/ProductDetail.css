@@ -304,6 +304,20 @@
   color: var(--text-primary);
 }
 
+/* Hotel-style text-only color selector */
+.color-name-only {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: block;
+  padding: 0.5rem 1rem;
+}
+
+.color-button {
+  min-width: auto;
+  padding: 0;
+}
+
 .detail-specs {
   display: flex;
   flex-direction: column;

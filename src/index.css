@@ -5,18 +5,18 @@
 }
 
 :root {
-  --primary-color: #2563eb;
-  --primary-dark: #1e40af;
-  --primary-light: #3b82f6;
-  --secondary-color: #10b981;
-  --background: #f9fafb;
+  --primary-color: #D4AF37; /* Luxury gold */
+  --primary-dark: #B8860B; /* Dark goldenrod */
+  --primary-light: #F4E87C; /* Light gold */
+  --secondary-color: #F5F5DC; /* Beige/cream */
+  --background: #FAF9F6; /* Off-white/cream background */
   --surface: #ffffff;
-  --text-primary: #111827;
-  --text-secondary: #6b7280;
-  --border-color: #e5e7eb;
-  --error-color: #ef4444;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --text-primary: #2C1810; /* Dark brown for elegant text */
+  --text-secondary: #8B7355; /* Taupe for secondary text */
+  --border-color: #E6D7C3; /* Light beige borders */
+  --error-color: #8B0000; /* Dark red for errors */
+  --shadow: 0 1px 3px rgba(44, 24, 16, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(44, 24, 16, 0.1);
 }
 
 body {

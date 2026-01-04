@@ -140,7 +140,7 @@ class CartService {
   // Save cart to localStorage
   private saveToStorage(): void {
     try {
-      localStorage.setItem('shoestore_cart', JSON.stringify(this.cart));
+      localStorage.setItem('taj_hotels_cart', JSON.stringify(this.cart));
     } catch (error) {
       console.warn('Failed to save cart to localStorage:', error);
     }
@@ -149,7 +149,7 @@ class CartService {
   // Load cart from localStorage
   private loadFromStorage(): void {
     try {
-      const saved = localStorage.getItem('shoestore_cart');
+      const saved = localStorage.getItem('taj_hotels_cart');
       if (saved) {
         const parsedCart = JSON.parse(saved);
         // Convert date strings back to Date objects
@@ -174,14 +174,14 @@ class CartService {
   // Get cart summary for AI context
   getCartSummary(): string {
     if (this.cart.items.length === 0) {
-      return 'Cart is empty';
+      return 'No bookings in cart';
     }
 
     const items = this.cart.items.map(item =>
       `${item.quantity}x ${item.product.name}${item.selectedSize ? ` (${item.selectedSize})` : ''}${item.selectedColor ? ` - ${item.selectedColor}` : ''}`
     ).join(', ');
 
-    return `Cart contains: ${items}. Total: $${this.cart.total.toFixed(2)}`;
+    return `Bookings in cart: ${items}. Total: ₹${this.cart.total.toLocaleString('en-IN')}`;
   }
 }
 
